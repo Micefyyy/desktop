@@ -1269,6 +1269,9 @@
       "keydown",
       (e) => {
         if (e.key !== "Enter") return;
+        // only the phone shell owns Enter: a window widened after load must fall
+        // through to riff's own search instead of this capture-phase hijack
+        if (!isNarrowScreen()) return;
         const query = (input.value || "").trim();
         if (!query) return;
         // capture phase: riff's handler would fire a request that cannot work here
